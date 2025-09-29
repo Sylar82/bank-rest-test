@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="2" author="stanislavnikisin">
+        <createTable tableName="cards">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="card_number" type="varchar(20)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="last4" type="varchar(4)">
+                <constraints nullable="false" />
+            </column>
+            <column name="user_id" type="bigint" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="expiration_date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar">
+                <constraints nullable="false"/>
+            </column>
+            <column name="balance" type="decimal(19,2)" defaultValue="0"/>
+        </createTable>
+        
+        <addForeignKeyConstraint
+                baseTableName="cards"
+                baseColumnNames="user_id"
+                constraintName="fk_cards_user"
+                referencedColumnNames="id"
+                referencedTableName="users"/>
+
+    </changeSet>
+</databaseChangeLog>
